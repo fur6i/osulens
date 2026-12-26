@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>osu!lens · Replay library</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/daily.css">
+  <link rel="stylesheet" href="/card.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cardIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M5 16a3 3 0 0 1 6 0m3-6h5m-5 4h3"/></symbol>
+    <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M3 15v4q0 2 2 2h14q2 0 2-2v-4M12 16V3m-6 6 6-6 6 6"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V5q0-1 1-1h6l3 3h8q2 0 2 2v10q0 1-1 1H3q-1 0-1-1zM2 10h20"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 18v-3m5 3V9m5 9V4m5 14v-7m4 7v-2"/></symbol>
+    <symbol id="trace" viewBox="0 0 24 24"><path d="M3 19C2 4 25 21 21 5M3 19 8 16M3 19l-1-5"/><circle cx="20" cy="5" r="2"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></symbol>
+    <symbol id="library" viewBox="0 0 24 24"><path d="M3 4v16M8 4v16M13 4v16M17 5l4 15"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+    <symbol id="player" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="sync" viewBox="0 0 24 24"><path d="M20 5v5h-5m-11 9v-5h5M4 9a8.5 8.5 0 0 1 16 1M20 15a8.5 8.5 0 0 1-16-1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="best" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zm0 2H3v1q0 5 5 5m9-6h4v1q0 5-5 5m-4 2v6m-4 0h8"/></symbol>
+  </svg>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="#" aria-label="osu!lens" title="osu!lens"><img width="32" height="32" src="/mark.svg" alt=""><span>osu!<b>lens</b></span></a>
+    <small>Analysis</small>
+    <a class="navlink" id="replaysNav" href="#" aria-label="Replays" title="Replays"><svg><use href="#library"/></svg><span>Replays</span></a>
+    <a class="navlink" id="profileNav" href="#profile" aria-label="Skill profile" title="Skill profile"><svg><use href="#bars"/></svg><span>Skill profile</span></a>
+    <a class="navlink" id="cardNav" href="#card" aria-label="Profile card" title="Profile card"><svg><use href="#cardIcon"/></svg><span>Profile card</span></a>
+    <small>Practice</small>
+    <a class="navlink" id="dailyNav" href="#daily" aria-label="Today" title="Today"><svg><use href="#calendar"/></svg><span>Today</span></a>
+    <a class="navlink" id="trainingNav" href="#training" aria-label="Training" title="Training"><svg><use href="#target"/></svg><span>Training</span></a>
+    <button id="import" aria-label="Import files" title="Import files"><svg><use href="#upload"/></svg><span>Import files</span></button>
+    <a class="local" href="#players" aria-label="Switch local player" title="Switch local player"><svg><use href="#player"/></svg><span id="activeName">Players</span><svg><use href="#down"/></svg></a>
+  </nav></header>
+  <main class="wrap" id="main" tabindex="-1"><p role="status">Loading library…</p></main>
+  <dialog id="importDialog" aria-labelledby="dialog-title">
+    <aside class="launchIntro">
+      <div class="brand"><img width="32" height="32" src="/mark.svg" alt=""><span>osu!<b>lens</b></span></div>
+      <div id="savedStats">Loading saved plays…</div>
+    </aside>
+    <div class="importBody">
+    <form method="dialog"><h2 id="dialog-title">Import files</h2><button aria-label="Close"><svg><use href="#close"/></svg></button></form>
+    <p class="manualIntro">Choose osu!stable replays and their exact beatmap difficulties. You can add missing maps later.</p>
+    <input type="file" id="files" accept=".osr,.osu" multiple hidden>
+    <input type="file" id="folderInput" webkitdirectory multiple hidden>
+    <button id="choose" autofocus><svg><use href="#upload"/></svg>Choose files<span>.osr · .osu</span></button>
+    <button id="folderButton"><svg><use href="#folder"/></svg>Match from folder</button>
+    <p id="folderHint"></p>
+    <section id="archive" hidden>
+      <p class="launchIntro">Close osu! before syncing. Keep it closed until the scan finishes.</p>
+      <h3>Import local history</h3>
+      <p class="manualIntro">Read saved .osr files from Data\r and match maps and their named audio in Songs. Only osu!lens’s database changes. Closing this dialog requests a stop.</p>
+      <label>Player <select id="archivePlayer"></select></label>
+      <label id="nameLabel" hidden>osu! name <input id="newName" type="text" maxlength="32" autocomplete="off" placeholder="Exact player name"></label>
+      <label>Folder <select id="archiveRoot"><option value="default">C:\osu!</option><option value="choose">Choose another folder…</option></select></label>
+      <label id="closedLabel"><input id="gameClosed" type="checkbox" autocomplete="off"> osu! is closed and will stay closed during import</label>
+      <button id="syncArchive" disabled><svg><use href="#sync"/></svg><span>Import new replays</span></button>
+      <button id="syncScores" disabled>Refresh PP from Songs only</button>
+      <p class="launchIntro" id="scanScope">Sync reads Data\r and Songs for replays, maps and music. PP refresh reads only .osu files in Songs. Both leave game files unchanged.</p>
+      <button id="haltArchive" hidden>Stop after this file</button>
+      <p id="archiveStatus" role="status"></p>
+    </section>
+    <div role="status" id="progress"></div>
+    <ul id="results"></ul>
+    <button id="stop" hidden>Stop after this file</button>
+    <a class="primary" id="view" hidden>Open replay <svg><use href="#next"/></svg></a>
+    </div>
+    <button id="skipSync" hidden><span>Continue without syncing</span><svg><use href="#next"/></svg></button>
+  </dialog>
+</body>
+</html>

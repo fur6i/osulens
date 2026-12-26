@@ -1,0 +1,60 @@
+.cardPage { max-width: 1200px; margin: auto; container-type: inline-size }
+.cardPage .heading { margin-bottom: 24px }
+.cardPage label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px }
+.studio { display: grid; grid-template-columns: minmax(0,1fr) clamp(288px,29%,332px); gap: 32px; align-items: start }
+#playerCard { aspect-ratio: 1200/780; height: auto; width: 100% }
+.cardPreview { min-width: 0 }
+.cardActions,.artField,.palette { display: flex; align-items: center; gap: 8px }
+.cardActions { flex-wrap: wrap; margin-top: 20px }
+.cardActions small { margin-left: auto; font-size: 13px; color: var(--quiet) }
+#exportStatus:not(:empty),#cardStatus:not(:empty) { margin-top: 12px; font-size: 13px }
+#bioFallback,#displayName {
+  width: 100%; padding: 8px 12px; background: var(--bg); color: var(--text);
+  font: inherit; border: 1px solid var(--control); border-radius: 8px;
+}
+#bioFallback { margin-top: 12px; font-size: 14px }
+#cardSettings { margin: 0; min-width: 0; padding: 0 0 0 28px; border: 0; border-left: 1px solid var(--line) }
+#cardSettings legend { font-weight: 600; font-size: 18px; padding: 0 0 16px }
+#cardSettings label { display: grid; margin-bottom: 16px }
+#cardSettings small { display: block; font-size: 13px; color: var(--quiet); margin-block: 16px }
+.artField { font-size: 14px; padding-block: 12px; border-top: 1px solid var(--line) }
+.artField span { margin-right: auto }
+.artField button { padding: 4px 8px; font-size: 13px; min-height: 32px }
+#bannerFocus { width: 100% }
+#resetCard { background: transparent; padding: 4px 0; color: var(--muted); font-size: 13px; border: none }
+#resetCard:hover { color: white; text-decoration: underline }
+.palette { padding: 0 0 16px; flex-wrap: wrap }
+.palette button { width: 32px; height: 32px; border-radius: 50%; padding: 4px; background: transparent; border: 1px solid transparent }
+.palette button[aria-pressed=true] { border-color: white }
+.palette button:hover { border-color: var(--muted) }
+.palette button::before { content: ''; width: 100%; height: 100%; background: #79f1d4; border-radius: 50% }
+[data-tone=Iris]::before { background: #c9acff !important }
+[data-tone=Solar]::before { background: #ffbd87 !important }
+[data-tone=Glacier]::before { background: #a6d9ff !important }
+#toneLabel { margin-left: 4px; font-size: 13px; color: var(--muted) }
+.cardEvidence { margin-top: 32px }
+.cardEvidence > p { margin: 4px 0 16px }
+.cardEvidence details { margin: 0; border-top: 1px solid var(--line); padding-bottom: 0 }
+.cardEvidence details[open] { padding-bottom: 16px }
+.cardEvidence summary { display: grid; grid-template-columns: 16px 128px 1fr auto; width: 100%; align-items: center; gap: 12px; padding: 16px 0 }
+.cardEvidence summary::before { content: ''; width: 7px; height: 7px; transform: rotate(-45deg); border: solid var(--quiet); border-width: 0 1.5px 1.5px 0 }
+.cardEvidence details[open] summary::before { transform: rotate(45deg) }
+.cardEvidence summary b,.cardEvidence strong { font-size: 16px; color: var(--text) }
+.cardEvidence summary:hover b { color: var(--accent) }
+.cardEvidence summary span { color: var(--quiet) }
+.cardEvidence details p { margin: 0 0 12px; line-height: 1.6 }
+.cardEvidence a { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; color: var(--text) }
+.cardEvidence a:hover { text-decoration: underline }
+.cardEvidence a span:last-child { color: var(--accent); flex: none }
+@container (max-width:820px) {
+  .studio { grid-template-columns: minmax(0,1fr); gap: 24px }
+  #cardSettings { border: 0; padding: 0 }
+  .cardEvidence a { flex-direction: column; gap: 4px }
+}
+@container (max-width:540px) {
+  .cardActions small { flex: 1 0 100% }
+  .cardActions button { flex: 1 0 auto; padding: 8px; font-size: 13px }
+  .cardEvidence summary { grid-template-columns: 12px 1fr auto; gap: 4px 8px }
+  .cardEvidence summary span { grid-row: 2; grid-column: 2 / -1; font-size: 13px }
+  .cardPage .heading { flex-wrap: wrap }
+}
